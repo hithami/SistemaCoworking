@@ -95,3 +95,4 @@ CREATE TRIGGER trigger_block_delete
 BEFORE DELETE ON sala 
 FOR EACH ROW 
 EXECUTE FUNCTION funcao_block_exclusao();
+
