@@ -6,7 +6,7 @@ namespace CoworkingTeste
     {
         // atributo que guarda os dados para a conexão com o banco de dados
         private string stringConexao =
-            "Host=localhost;Port=5432;Username=postgres;Password=SUA_SENHA;Database=sistema_coworking";
+            "Host=localhost;Port=5432;Username=postgres;Password=1234;Database=sistema_coworking";
         // metodo que devolve uma conexão já pronta (ainda fechada)
         public NpgsqlConnection Conectar()
         {
