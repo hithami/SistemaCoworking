@@ -6,9 +6,9 @@ namespace CoworkingTeste
 {
     public partial class FormAgendamento : Form 
     {
-        // criando um objeto do repositório de agendamento para usar as funções de listar, inserir, excluir e atualizar os agendamentos no banco de dados
+        // criando um objeto do repository de agendamento para usar as funções de listar, inserir, excluir e atualizar os agendamentos no banco de dados
         private readonly AgendamentoRepository _repoAgendamento = new AgendamentoRepository();
-        // criando um objeto do repositório de salas para usar as função de listar 
+        // criando um objeto do repository de salas para usar as função de listar 
         private readonly SalaRepository _repoSala = new SalaRepository();
         public FormAgendamento()
         {
@@ -18,8 +18,8 @@ namespace CoworkingTeste
         //função para carregar os agendamentos do banco de dados e mostrar no DataGridView quando a janela for carregada
         private void FormAgendamento_Load(object sender, EventArgs e)
         {
-            CarregarSalas(); //chama a função para carregar as salas do banco de dados e mostrar no comboBox
-            CarregarAgendamentos(); //chama a função para carregar os agendamentos do banco de dados e mostrar no DataGridView
+            CarregarSalas(); //comboBox
+            CarregarAgendamentos(); //dataGridView
         }
 
         //função para carregar as salas do banco de dados e mostrar no comboBox quando a janela for carregada
@@ -27,13 +27,13 @@ namespace CoworkingTeste
         {
             try
             {
-                comboBoxSala.Items.Clear(); //limpa o comboBox para evitar duplicação de itens 
-                var lista = _repoSala.Listar(); //chama a função listar do repositório de salas para obter a lista de salas do banco de dados 
+                comboBoxSala.Items.Clear(); 
+                var lista = _repoSala.ListarSala(); //chama a função listar do repositório de salas para obter a lista de salas do banco de dados 
                  
                 foreach (Sala sala in lista) //para cada sala na lista de salas obtida do banco de dados
                 {
-                    string item = sala.Id + " - " + sala.Nome; //cria um item com o formato "id - nome" para mostrar no comboBox 
-                    comboBoxSala.Items.Add(item); //adiciona o item ao comboBox 
+                    string item = sala.IdSala + " - " + sala.NomeSala;  
+                    comboBoxSala.Items.Add(item);  
                 } 
 
             }catch (Exception erro)
@@ -47,11 +47,11 @@ namespace CoworkingTeste
         {
             try
             {
-                var lista = _repoAgendamento.Listar(); //chama a função listar do repositório de agendamento para obter a lista de agendamentos do banco de dados 
+                var lista = _repoAgendamento.ListarAgendamento();  
                 dgvAgendamento.DataSource = lista; //define a fonte de dados do DataGridView como a lista de agendamentos obtida do banco de dados para mostrar os agendamentos na tabela
                  
                 //configura as colunas do DataGridView para mostrar os dados de forma mais legível para o usuário  
-                dgvAgendamento.Columns["Id"].Visible = false; //oculta a coluna de id do agendamento, pois não é relevante para o usuário 
+                dgvAgendamento.Columns["IdAgendamento"].Visible = false; //oculta a coluna de id do agendamento, pois não é relevante para o usuário 
                 dgvAgendamento.Columns["IdSala"].Visible = false; //oculta a coluna de id da sala, pois não é relevante para o usuário
             }
             catch (Exception erro)
@@ -73,24 +73,24 @@ namespace CoworkingTeste
             {
                 if (comboBoxSala.SelectedItem == null)
                 {
-                    MessageBox.Show("Por favor, selecione uma sala para o agendamento."); //avisa o usuário se não selecionou uma sala para o agendamento 
+                    MessageBox.Show("Por favor, selecione uma sala para o agendamento."); 
                     return;
                 }
 
-                if (dtpFim.Value <= dtpInicio.Value) //verifica se a data e hora de fim do agendamento é menor ou igual à data e hora de início, o que não é permitido para um agendamento válido 
+                if (dtpFim.Value <= dtpInicio.Value)  
                 {
-                    MessageBox.Show("A data e hora de fim do agendamento deve ser maior que a data e hora de início."); //avisa o usuário se a data e hora de fim do agendamento não for válida 
+                    MessageBox.Show("A data e hora de fim do agendamento deve ser maior que a data e hora de início.");  
                     return;
                 }
 
                 string linhaSala = comboBoxSala.SelectedItem.ToString(); //pega a linha selecionada no comboBox de salas 
                 int idSala = int.Parse(linhaSala.Split(' ')[0]); //separa o id da sala do nome usando o espaço como separador e converte para inteiro 
 
-                _repoAgendamento.Inserir(idSala, dtpInicio.Value, dtpFim.Value); //chama a função inserir do repositório de agendamento para inserir um novo agendamento no banco de dados com base no id da sala selecionada e nas datas e horas de início e fim selecionadas 
+                _repoAgendamento.InserirAgendamento(idSala, dtpInicio.Value, dtpFim.Value); //chama a função inserir do repositório de agendamento para inserir um novo agendamento no banco de dados com base no id da sala selecionada e nas datas e horas de início e fim selecionadas 
 
-                MessageBox.Show("Agendamento criado com sucesso!"); //avisa o usuário que o agendamento foi criado com sucesso 
+                MessageBox.Show("Agendamento criado com sucesso!"); 
 
-                CarregarAgendamentos(); //recarrega os dados do DataGridView para mostrar o novo agendamento criado
+                CarregarAgendamentos(); 
             }
             catch (Exception erro)
             {
@@ -104,18 +104,18 @@ namespace CoworkingTeste
             {
                 if (dgvAgendamento.CurrentRow == null)
                 {
-                    MessageBox.Show("Por favor, selecione um agendamento para excluir."); //avisa o usuário se não selecionou um agendamento para excluir 
-                    return; //para a execução do método se não houver um agendamento selecionado
+                    MessageBox.Show("Por favor, selecione um agendamento para excluir."); 
+                    return; 
                 } 
                  
-                int idAgendamento = (int)dgvAgendamento.CurrentRow.Cells["Id"].Value; //pega o id do agendamento selecionado na tabela usando o nome da coluna "Id" e converte para inteiro 
+                int idAgendamento = (int)dgvAgendamento.CurrentRow.Cells["IdAgendamento"].Value; //pega o id do agendamento selecionado na tabela usando o nome da coluna "Id" e converte para inteiro 
                 DialogResult confirmacao = MessageBox.Show("Tem certeza que deseja excluir este agendamento?", "Confirmação", MessageBoxButtons.YesNo); //pergunta ao usuário se ele tem certeza que quer excluir o agendamento selecionado 
                  
                 if (confirmacao == DialogResult.Yes)
                 {
-                    _repoAgendamento.Excluir(idAgendamento); //chama a função excluir do repositório de agendamento para excluir o agendamento do banco de dados com base no id do agendamento selecionado 
-                    MessageBox.Show("Agendamento excluído com sucesso!"); //avisa o usuário que o agendamento foi excluído com sucesso 
-                    CarregarAgendamentos(); //recarrega os dados do DataGridView para refletir a exclusão do agendamento
+                    _repoAgendamento.ExcluirAgendamento(idAgendamento); //chama a função excluir do repositório de agendamento para excluir o agendamento do banco de dados com base no id do agendamento selecionado 
+                    MessageBox.Show("Agendamento excluído com sucesso!");  
+                    CarregarAgendamentos(); 
                 } 
 
             }catch (Exception erro)

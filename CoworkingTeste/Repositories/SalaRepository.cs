@@ -47,7 +47,7 @@ namespace CoworkingTeste.Repositories
         } 
          
         //função excluir 
-        public void Excluir (int id)
+        public void ExcluirSala(int id)
         {
             using NpgsqlConnection conexao = new Conexao().Conectar();
             conexao.Open(); 
@@ -63,7 +63,7 @@ namespace CoworkingTeste.Repositories
         } 
          
         //função atualizar 
-        public void Atualizar(int id, string nome)
+        public void AtualizarSala(int id, string nome)
         {
             using NpgsqlConnection conexao = new Conexao().Conectar(); 
             conexao.Open();
