@@ -1,4 +1,4 @@
-# 🏢 Sistema de Agendamento de Salas — Coworking
+# Sistema de Agendamento de Salas — Coworking
 
 Sistema desktop desenvolvido em **C# Windows Forms** com banco de dados **PostgreSQL** para gerenciamento de salas e agendamentos de um espaço coworking.
 
@@ -6,16 +6,16 @@ Sistema desktop desenvolvido em **C# Windows Forms** com banco de dados **Postgr
 
 ---
 
-## 📋 Sumário
+## Sumário
 
-* [📌 Sobre o projeto](#-sobre-o-projeto)
-* [🖥️ Telas](#️-telas)
-* [🛠️ Tecnologias](#️-tecnologias)
-* [🚀 Quick Start](#-quick-start)
-* [🗄️ Banco de dados](#️-banco-de-dados)
-* [📁 Estrutura do projeto](#-estrutura-do-projeto)
-* [⚙️ Funcionalidades](#️-funcionalidades)
-* [📏 Regras de negócio](#-regras-de-negócio)
+* [Sobre o projeto](#-sobre-o-projeto)
+* [Telas](#️-telas)
+* [Tecnologias](#️-tecnologias)
+* [Quick Start](#-quick-start)
+* [Banco de dados](#️-banco-de-dados)
+* [Estrutura do projeto](#-estrutura-do-projeto)
+* [Funcionalidades](#️-funcionalidades)
+* [Regras de negócio](#-regras-de-negócio)
 
 ---
 
@@ -25,11 +25,11 @@ Aplicação desktop que permite o cadastro e gerenciamento de salas e agendament
 
 O projeto foi desenvolvido seguindo uma arquitetura em camadas (Models, Repositories, Forms), separando responsabilidades e evitando código espaguete.
 
-- 🎯 **Status:** Concluído
+- **Status:** Concluído
 
 ---
 
-## 🖥️ Telas
+## Telas
 
 ### Menu principal
 ![Menu](docs/menu.png)
@@ -42,7 +42,7 @@ O projeto foi desenvolvido seguindo uma arquitetura em camadas (Models, Reposito
 
 ---
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 - **C#** — linguagem principal
 - **.NET 8** — framework
@@ -52,7 +52,7 @@ O projeto foi desenvolvido seguindo uma arquitetura em camadas (Models, Reposito
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Pré-requisitos
 
@@ -88,7 +88,7 @@ Abra a solution `CoworkingTeste.sln` no Visual Studio 2022 e pressione `F5`.
 
 ---
 
-## 🗄️ Banco de dados
+## Banco de dados
 
 ### Tabelas
 
@@ -108,7 +108,7 @@ Abra a solution `CoworkingTeste.sln` no Visual Studio 2022 e pressione `F5`.
 
 ---
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 ```
 SistemaCoworking/
@@ -135,7 +135,7 @@ SistemaCoworking/
 
 ---
 
-## ⚙️ Funcionalidades
+## Funcionalidades
 
 ### Salas
 - ✅ Cadastrar sala
@@ -150,7 +150,7 @@ SistemaCoworking/
 
 ---
 
-## 📏 Regras de negócio
+## Regras de negócio
 
 Todas as validações são executadas no banco de dados via triggers e constraints:
 
