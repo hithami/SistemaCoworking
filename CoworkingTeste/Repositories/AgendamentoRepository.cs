@@ -38,7 +38,7 @@ namespace CoworkingTeste.Repositories
             using NpgsqlConnection conexao = new Conexao().Conectar();  
             conexao.Open();
 
-            string sql = "INSERT INTO agendamento (id_sala, data_hora_inicio, data_hora_fim) VALUES (@id_sala, @data_hora_inicio, @data_hora_fim)"; //comando SQL para inserir um novo agendamento no banco de dados, utilizando parâmetros para evitar SQL injection
+            string sql = "INSERT INTO agendamento (id_sala, data_hora_inicio, data_hora_fim) VALUES (@id_sala, @data_hora_inicio, @data_hora_fim)";
 
             using var comando = new NpgsqlCommand(sql, conexao); 
              
@@ -55,7 +55,7 @@ namespace CoworkingTeste.Repositories
             using NpgsqlConnection conexao = new Conexao().Conectar(); 
             conexao.Open();
              
-            string sql = "DELETE FROM agendamento WHERE id_agendamento = @id"; //comando SQL para excluir um agendamento do banco de dados com base no id do agendamento 
+            string sql = "DELETE FROM agendamento WHERE id_agendamento = @id";
              
             using var comando = new NpgsqlCommand(sql, conexao); 
              

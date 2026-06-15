@@ -28,8 +28,8 @@ namespace CoworkingTeste
             try
             {
                 comboBoxSala.Items.Clear(); 
-                var lista = _repoSala.ListarSala(); //chama a função listar do repositório de salas para obter a lista de salas do banco de dados 
-                 
+                var lista = _repoSala.ListarSala(); 
+
                 foreach (Sala sala in lista) //para cada sala na lista de salas obtida do banco de dados
                 {
                     string item = sala.IdSala + " - " + sala.NomeSala;  
@@ -60,13 +60,12 @@ namespace CoworkingTeste
             }
         }
 
-        //função para fechar a janela de agendamento e voltar para o menu quando o botão "Voltar" for clicado
         private void btnVoltaAgendamento_Click(object sender, EventArgs e)
         {
-            this.Close(); //fecha a janela de agendamento, voltando para o menu
+            this.Close(); 
         }
 
-        //função para criar um novo agendamento no banco de dados com base na sala selecionada e nas datas e horas de início e fim selecionadas quando o botão "Criar Agendamento" for clicado
+        //função para criar um novo agendamento no banco de dados com base na sala selecionada e nas datas e horas de início e fim selecionadas quando o botão "criar agendamento" for clicado
         private void btnCriarAgendamento_Click(object sender, EventArgs e)
         {
             try
@@ -113,7 +112,7 @@ namespace CoworkingTeste
                  
                 if (confirmacao == DialogResult.Yes)
                 {
-                    _repoAgendamento.ExcluirAgendamento(idAgendamento); //chama a função excluir do repositório de agendamento para excluir o agendamento do banco de dados com base no id do agendamento selecionado 
+                    _repoAgendamento.ExcluirAgendamento(idAgendamento);  
                     MessageBox.Show("Agendamento excluído com sucesso!");  
                     CarregarAgendamentos(); 
                 } 
