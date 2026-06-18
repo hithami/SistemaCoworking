@@ -114,21 +114,29 @@ Abra a solution `CoworkingTeste.sln` no Visual Studio 2022 e pressione `F5`.
 SistemaCoworking/
 ├── CoworkingTeste/
 │   ├── Forms/
-│   │   ├── FormMenu.cs
-│   │   ├── FormSala.cs
-│   │   └── FormAgendamento.cs
+│   │   ├── FormAgendamento/
+│   │   │   └── FormAgendamento.cs
+│   │   ├── FormMenu/
+│   │   │   └── FormMenu.cs
+│   │   └── FormSala/
+│   │       └── FormSala.cs
+│   │
 │   ├── Models/
-│   │   ├── Sala.cs
-│   │   └── Agendamento.cs
+│   │   ├── Agendamento.cs
+│   │   └── Sala.cs
+│   │
 │   ├── Repositories/
-│   │   ├── SalaRepository.cs
-│   │   └── AgendamentoRepository.cs
+│   │   ├── AgendamentoRepository.cs
+│   │   └── SalaRepository.cs
+│   │
 │   ├── Conexao.cs
 │   └── Program.cs
+│
 ├── docs/
 │   ├── menu.png
 │   ├── salas.png
 │   └── agendamentos.png
+│
 ├── banco.sql
 └── README.md
 ```
